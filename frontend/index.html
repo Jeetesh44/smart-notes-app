@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Smart Notes App</title>
+
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial;
+      background: linear-gradient(135deg, #f3e8ff, #ede9fe);
+      color: #1e293b;
+      margin: 0;
+    }
+
+    /* MAIN WRAPPER */
+    .main {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+    }
+    
+    .highlight {
+        background-color: #fde68a;
+        padding: 2px 4px;
+        border-radius: 4px;
+                }
+
+    h2 {
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* LOGIN PAGE */
+    /* LOGIN PAGE */
+/* LOGIN PAGE */
+/* LOGIN PAGE */
+#loginPage {
+  background: linear-gradient(
+      rgba(243, 232, 255, 0.85),
+      rgba(176, 215, 238, 0.85)
+    ),
+    url('https://images.unsplash.com/photo-1517842645767-c639042777db');
+  background-size: cover;
+  background-position: center;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* LOGIN CARD */
+.login-box {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  padding: 40px;
+  border-radius: 16px;
+  text-align: center;
+  width: 320px;
+  box-shadow: 0 10px 30px rgba(139, 92, 246, 0.2);
+  animation: fadeIn 0.6s ease;
+}
+
+/* TITLE */
+.login-box h1 {
+  color: #7c3aed;
+  margin-bottom: 10px;
+}
+
+/* SUBTEXT */
+.subtitle {
+  font-size: 14px;
+  margin-bottom: 20px;
+  color: #6b7280;
+}
+
+/* INPUT */
+.login-box input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  margin-bottom: 15px;
+}
+
+/* BUTTON */
+.login-box button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-box button:hover {
+  opacity: 0.9;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+    /* HEADER */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .welcome {
+      font-weight: 600;
+    }
+
+    #dateTime {
+      font-size: 13px;
+      color: #555;
+      width: 100%;
+    }
+
+    /* INPUT ROW ALIGNMENT */
+    .input-row {
+      display: flex;
+      gap: 10px;
+      margin: 10px 0;
+    }
+
+    .input-row input {
+      flex: 1;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+    }
+
+    /* BUTTONS */
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .logout-btn {
+      background: #ef4444;
+    }
+
+    /* TABS */
+    .tabs {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .tabs button {
+      background: #ddd6fe;
+      color: black;
+    }
+
+    /* CARDS */
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      background: white;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    .note-left {
+      display: flex;
+      flex-direction: column;
+    }
+
+    small {
+      color: #64748b;
+      font-size: 11px;
+    }
+
+    .delete-btn {
+      background: #ef4444;
+    }
+
+    #calendar {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      margin: 10px 0;
+      border: 1px solid #ddd;
+    }
+
+    #count {
+      color: #555;
+      margin-top: 10px;
+    }
+
+    .container { display: none; }
+    .active { display: block; }
+  
+  </style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage">
+  <div class="login-box">
+    <h1>Smart_Notes</h1>
+    <p class="subtitle">Organize your thoughts beautifully</p>
+
+    <input id="username" placeholder="Enter your name">
+    <button onclick="login()">Get Started</button>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="appPage" class="container">
+  <div class="main">
+
+    <div class="header">
+      <div class="welcome" id="welcomeText"></div>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+      <div id="dateTime"></div>
+    </div>
+
+    <h2>Smart App</h2>
+
+    <input type="date" id="calendar">
+
+    <div class="tabs">
+      <button onclick="showTab('notes')">Notes</button>
+      <button onclick="showTab('todo')">To-Do</button>
+    </div>
+
+    <!-- NOTES -->
+    <div id="notesTab" class="container active">
+
+      <div class="input-row">
+        <input id="noteInput" placeholder="Write note">
+        <button onclick="addNote()">Add</button>
+      </div>
+
+      <div class="input-row">
+        <input id="searchInput" placeholder="Search">
+        <button onclick="search()">Search</button>
+      </div>
+
+      <p id="count"></p>
+      <ul id="notesList"></ul>
+    </div>
+
+    <!-- TODO -->
+    <div id="todoTab" class="container">
+      <div class="input-row">
+        <input id="todoInput" placeholder="Add task">
+        <button onclick="addTodo()">Add</button>
+      </div>
+
+      <ul id="todoList"></ul>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const API = "http://127.0.0.1:10000";
+let currentUser = "";
+
+function highlightText(text, query) {
+  if (!query) return text;
+
+  const regex = new RegExp(`(${query})`, "gi");
+  return text.replace(regex, `<span class="highlight">$1</span>`);
+}
+
+// SET TODAY DATE
+document.addEventListener("DOMContentLoaded", () => {
+  const today = new Date().toISOString().split("T")[0];
+  document.getElementById("calendar").value = today;
+});
+
+// LOGIN
+function login() {
+  const user = document.getElementById("username").value;
+  if (!user) return alert("Enter username");
+
+  currentUser = user;
+
+  document.getElementById("loginPage").style.display = "none";
+  document.getElementById("appPage").style.display = "block";
+
+  document.getElementById("welcomeText").innerText = "Welcome, " + currentUser;
+}
+
+// LOGOUT
+function logout() {
+  currentUser = "";
+  document.getElementById("appPage").style.display = "none";
+  document.getElementById("loginPage").style.display = "flex";
+}
+
+// DATE TIME
+function updateDateTime() {
+  const now = new Date();
+  document.getElementById("dateTime").innerText =
+    now.toLocaleDateString() + " | " + now.toLocaleTimeString();
+}
+setInterval(updateDateTime, 1000);
+
+// TABS
+function showTab(tab) {
+  document.getElementById("notesTab").classList.remove("active");
+  document.getElementById("todoTab").classList.remove("active");
+
+  if (tab === "notes") {
+    document.getElementById("notesTab").classList.add("active");
+  } else {
+    document.getElementById("todoTab").classList.add("active");
+  }
+}
+
+// NOTES
+async function loadNotes() {
+  const res = await fetch(API + "/notes");
+  const data = await res.json();
+
+  const list = document.getElementById("notesList");
+  list.innerHTML = "";
+
+  data.forEach(n => {
+    const li = document.createElement("li");
+
+    li.innerHTML = `
+      <div class="note-left">
+        <strong>${n.text}</strong>
+        <small>${n.created_at || ""}</small>
+      </div>
+      <button class="delete-btn" onclick="deleteNote(${n.id})">Delete</button>
+    `;
+
+    list.appendChild(li);
+  });
+}
+
+async function addNote() {
+  const text = document.getElementById("noteInput").value;
+
+  await fetch(API + "/notes", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({text})
+  });
+
+  document.getElementById("noteInput").value = "";
+  loadNotes();
+}
+
+async function deleteNote(id) {
+  await fetch(API + "/notes/" + id, {method: "DELETE"});
+  loadNotes();
+}
+
+async function search() {
+  const q = document.getElementById("searchInput").value;
+
+  const res = await fetch(API + "/search?q=" + q);
+  const data = await res.json();
+
+  document.getElementById("count").innerText = "Results: " + data.count;
+
+  const list = document.getElementById("notesList");
+  list.innerHTML = "";
+
+  data.results.forEach(n => {
+    const li = document.createElement("li");
+
+    const highlightedText = highlightText(n.text, q);
+
+    li.innerHTML = `
+      <div class="note-left">
+        <strong>${highlightedText}</strong>
+        <small>${n.created_at || ""}</small>
+      </div>
+      <button class="delete-btn" onclick="deleteNote(${n.id})">Delete</button>
+    `;
+
+    list.appendChild(li);
+  });
+}
+
+// TODO
+let todos = [];
+
+function addTodo() {
+  const text = document.getElementById("todoInput").value;
+  if (!text) return;
+
+  todos.push(text);
+  renderTodos();
+  document.getElementById("todoInput").value = "";
+}
+
+function renderTodos() {
+  const list = document.getElementById("todoList");
+  list.innerHTML = "";
+
+  todos.forEach((t, i) => {
+    const li = document.createElement("li");
+    li.innerHTML = `
+      <div>${t}</div>
+      <button onclick="removeTodo(${i})">X</button>
+    `;
+    list.appendChild(li);
+  });
+}
+
+function removeTodo(i) {
+  todos.splice(i, 1);
+  renderTodos();
+}
+
+loadNotes();
+</script>
+
+</body>
+</html>
